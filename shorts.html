@@ -96,6 +96,22 @@
             height: 32px;
             border-radius: 50%;
         }
+
+        /* Auto-hide captions */
+        .short-overlay,
+        .short-actions {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .captions-hidden .short-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+        .captions-hidden .short-actions {
+            opacity: 0;
+            transform: translateX(20px);
+            pointer-events: none;
+        }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
