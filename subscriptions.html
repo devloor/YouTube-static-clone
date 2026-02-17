@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions - YouTube Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="icon-btn menu-btn">
+                <span class="material-icons">menu</span>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Logo" height="20">
+            </a>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" placeholder="Search">
+                <button class="search-btn">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+            <button class="icon-btn mic-btn">
+                <span class="material-icons">mic</span>
+            </button>
+        </div>
+        <div class="header-right">
+            <!-- Light/Dark Mode Toggle -->
+            <button class="icon-btn theme-btn" id="theme-toggle">
+                <span class="material-icons">light_mode</span>
+            </button>
+            <button class="icon-btn">
+                <span class="material-icons">videocam</span>
+            </button>
+            <button class="icon-btn">
+                <span class="material-icons">notifications</span>
+            </button>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User Avatar">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="material-icons">home</span>
+                    <span>Home</span>
+                </a>
+                <a href="shorts.html" class="nav-item">
+                    <span class="material-icons">explore</span>
+                    <span>Shorts</span>
+                </a>
+                <a href="subscriptions.html" class="nav-item active">
+                    <span class="material-icons">subscriptions</span>
+                    <span>Subscriptions</span>
+                </a>
+                <hr class="separator">
+                <a href="library.html" class="nav-item">
+                    <span class="material-icons">video_library</span>
+                    <span>Library</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h2 style="margin-bottom: 20px; font-weight: 500;">Today</h2>
+            
+            <div class="video-grid">
+                <!-- Video Card Sub 1 -->
+                <article class="video-card">
+                    <a href="video.html" class="thumbnail-container">
+                        <img src="https://picsum.photos/seed/sub1/320/180" alt="Video Thumbnail" class="thumbnail">
+                        <span class="duration">10:45</span>
+                    </a>
+                    <div class="video-info">
+                        <img src="https://ui-avatars.com/api/?name=Sub+Channel+1&background=random" alt="Channel Avatar" class="channel-avatar">
+                        <div class="video-details">
+                            <h3 class="video-title">My Morning Routine 2026</h3>
+                            <p class="channel-name">Lifestyle Vlogs</p>
+                            <p class="video-meta">50K views • 2 hours ago</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Video Card Sub 2 -->
+                <article class="video-card">
+                    <a href="video.html" class="thumbnail-container">
+                        <img src="https://picsum.photos/seed/sub2/320/180" alt="Video Thumbnail" class="thumbnail">
+                        <span class="duration">14:20</span>
+                    </a>
+                    <div class="video-info">
+                        <img src="https://ui-avatars.com/api/?name=Tech+Reviews&background=random" alt="Channel Avatar" class="channel-avatar">
+                        <div class="video-details">
+                            <h3 class="video-title">The Best Laptop for Coding</h3>
+                            <p class="channel-name">Tech Reviews</p>
+                            <p class="video-meta">120K views • 5 hours ago</p>
+                        </div>
+                    </div>
+                </article>
+                 <!-- Video Card Sub 3 -->
+                 <article class="video-card">
+                    <a href="video.html" class="thumbnail-container">
+                        <img src="https://picsum.photos/seed/sub3/320/180" alt="Video Thumbnail" class="thumbnail">
+                        <span class="duration">05:30</span>
+                    </a>
+                    <div class="video-info">
+                        <img src="https://ui-avatars.com/api/?name=Cooking+Show&background=random" alt="Channel Avatar" class="channel-avatar">
+                        <div class="video-details">
+                            <h3 class="video-title">Quick Pasta Recipe</h3>
+                            <p class="channel-name">Cooking Show</p>
+                            <p class="video-meta">15K views • 6 hours ago</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <h2 style="margin: 40px 0 20px; font-weight: 500;">Yesterday</h2>
+            <div class="video-grid">
+                 <!-- Video Card Sub 4 -->
+                 <article class="video-card">
+                    <a href="video.html" class="thumbnail-container">
+                        <img src="https://picsum.photos/seed/sub4/320/180" alt="Video Thumbnail" class="thumbnail">
+                        <span class="duration">25:10</span>
+                    </a>
+                    <div class="video-info">
+                        <img src="https://ui-avatars.com/api/?name=Gaming+Now&background=random" alt="Channel Avatar" class="channel-avatar">
+                        <div class="video-details">
+                            <h3 class="video-title">Ranked Multiplayer Highlights</h3>
+                            <p class="channel-name">Gaming Now</p>
+                            <p class="video-meta">300K views • 1 day ago</p>
+                        </div>
+                    </div>
+                </article>
+                 <!-- Video Card Sub 5 -->
+                 <article class="video-card">
+                    <a href="video.html" class="thumbnail-container">
+                        <img src="https://picsum.photos/seed/sub5/320/180" alt="Video Thumbnail" class="thumbnail">
+                        <span class="duration">40:00</span>
+                    </a>
+                    <div class="video-info">
+                        <img src="https://ui-avatars.com/api/?name=Docu+Series&background=random" alt="Channel Avatar" class="channel-avatar">
+                        <div class="video-details">
+                            <h3 class="video-title">Deep Ocean Mysteries - Full Documentary</h3>
+                            <p class="channel-name">Docu Series</p>
+                            <p class="video-meta">1M views • 1 day ago</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

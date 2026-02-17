@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shorts - YouTube Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Shorts specific styles inline for now, or moved to style.css -->
+    <style>
+        body {
+            background-color: var(--bg-color); /* Use variable for light mode */
+            overflow: hidden; /* Hide main scrollbar */
+        }
+        .shorts-container {
+            height: calc(100vh - 56px);
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 20px;
+            background-color: var(--bg-color);
+        }
+        .short-item {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: calc(100vh - 100px); /* Taller dimension as requested */
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            scroll-snap-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .short-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .short-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .short-actions {
+            position: absolute;
+            right: 16px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+        }
+        .action-btn-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .action-btn-col .material-icons {
+            font-size: 32px;
+            background-color: rgba(0,0,0,0.4);
+            padding: 12px;
+            border-radius: 50%;
+        }
+        .action-btn-col span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .short-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .short-channel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .short-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="icon-btn menu-btn">
+                <span class="material-icons">menu</span>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Logo" height="20">
+            </a>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" placeholder="Search">
+                <button class="search-btn">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+            <button class="icon-btn mic-btn">
+                <span class="material-icons">mic</span>
+            </button>
+        </div>
+        <div class="header-right">
+             <!-- Light/Dark Mode Toggle -->
+            <button class="icon-btn theme-btn" id="theme-toggle">
+                <span class="material-icons">light_mode</span>
+            </button>
+            <button class="icon-btn">
+                <span class="material-icons">videocam</span>
+            </button>
+            <button class="icon-btn">
+                <span class="material-icons">notifications</span>
+            </button>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User Avatar">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="material-icons">home</span>
+                    <span>Home</span>
+                </a>
+                <a href="shorts.html" class="nav-item active">
+                    <span class="material-icons">explore</span>
+                    <span>Shorts</span>
+                </a>
+                <a href="subscriptions.html" class="nav-item">
+                    <span class="material-icons">subscriptions</span>
+                    <span>Subscriptions</span>
+                </a>
+                <hr class="separator">
+                <a href="library.html" class="nav-item">
+                    <span class="material-icons">video_library</span>
+                    <span>Library</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content" style="padding: 0; background-color: #0f0f0f;">
+            <div class="shorts-container">
+                <!-- Short 1 -->
+                <div class="short-item">
+                    <img src="https://picsum.photos/seed/short1/450/800" alt="Short 1">
+                    <div class="short-actions">
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_up</span>
+                            <span>1.2M</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_down</span>
+                            <span>Dislike</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">comment</span>
+                            <span>4.5K</span>
+                        </button>
+                         <button class="action-btn-col">
+                            <span class="material-icons">share</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="short-overlay">
+                        <div class="short-channel">
+                            <img src="https://ui-avatars.com/api/?name=Creator+One&background=random" alt="Channel" class="short-avatar">
+                            <span style="font-weight: 700; font-size: 14px;">@CreatorOne</span>
+                            <button style="background: white; color: black; border: none; padding: 4px 12px; border-radius: 16px; font-weight: 600; cursor: pointer;">Subscribe</button>
+                        </div>
+                        <p class="short-title">Amazing View! #shorts #travel</p>
+                    </div>
+                </div>
+
+                <!-- Short 2 -->
+                <div class="short-item">
+                    <img src="https://picsum.photos/seed/short2/450/800" alt="Short 2">
+                    <div class="short-actions">
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_up</span>
+                            <span>500K</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_down</span>
+                            <span>Dislike</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">comment</span>
+                            <span>1.2K</span>
+                        </button>
+                         <button class="action-btn-col">
+                            <span class="material-icons">share</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="short-overlay">
+                        <div class="short-channel">
+                            <img src="https://ui-avatars.com/api/?name=Funny+Guy&background=random" alt="Channel" class="short-avatar">
+                            <span style="font-weight: 700; font-size: 14px;">@FunnyGuy</span>
+                            <button style="background: white; color: black; border: none; padding: 4px 12px; border-radius: 16px; font-weight: 600; cursor: pointer;">Subscribe</button>
+                        </div>
+                        <p class="short-title">Wait for it... 😂 #funny #fails</p>
+                    </div>
+                </div>
+                 <!-- Short 3 -->
+                 <div class="short-item">
+                    <img src="https://picsum.photos/seed/short3/450/800" alt="Short 3">
+                    <div class="short-actions">
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_up</span>
+                            <span>892K</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">thumb_down</span>
+                            <span>Dislike</span>
+                        </button>
+                        <button class="action-btn-col">
+                            <span class="material-icons">comment</span>
+                            <span>3.1K</span>
+                        </button>
+                         <button class="action-btn-col">
+                            <span class="material-icons">share</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="short-overlay">
+                        <div class="short-channel">
+                            <img src="https://ui-avatars.com/api/?name=Tech+Tips&background=random" alt="Channel" class="short-avatar">
+                            <span style="font-weight: 700; font-size: 14px;">@TechTips</span>
+                            <button style="background: white; color: black; border: none; padding: 4px 12px; border-radius: 16px; font-weight: 600; cursor: pointer;">Subscribe</button>
+                        </div>
+                        <p class="short-title">Did you know this iPhone trick? 📱 #tech #apple</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

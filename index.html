@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Using Google Material Icons for icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-left">
+        <button class="icon-btn menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+        <a href="index.html" class="logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
+            alt="YouTube Logo"
+            height="20"
+          />
+        </a>
+      </div>
+      <div class="header-center">
+        <div class="search-container">
+          <input type="text" placeholder="Search" />
+          <button class="search-btn">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+        <button class="icon-btn mic-btn">
+          <span class="material-icons">mic</span>
+        </button>
+      </div>
+      <div class="header-right">
+        <!-- Light/Dark Mode Toggle -->
+        <button class="icon-btn theme-btn" id="theme-toggle">
+            <span class="material-icons">light_mode</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-icons">videocam</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-icons">notifications</span>
+        </button>
+        <div class="user-avatar">
+          <img
+            src="https://ui-avatars.com/api/?name=User&background=random"
+            alt="User Avatar"
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <aside class="sidebar">
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-item active">
+            <span class="material-icons">home</span>
+            <span>Home</span>
+          </a>
+          <a href="shorts.html" class="nav-item">
+            <span class="material-icons">explore</span>
+            <span>Shorts</span>
+          </a>
+          <a href="subscriptions.html" class="nav-item">
+            <span class="material-icons">subscriptions</span>
+            <span>Subscriptions</span>
+          </a>
+          <hr class="separator" />
+          <a href="library.html" class="nav-item">
+            <span class="material-icons">video_library</span>
+            <span>Library</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="categories">
+          <button class="category-pill active">All</button>
+          <button class="category-pill">Music</button>
+          <button class="category-pill">Gaming</button>
+          <button class="category-pill">Live</button>
+          <button class="category-pill">News</button>
+          <button class="category-pill">Sports</button>
+        </div>
+
+        <div class="video-grid">
+          <!-- Video Card 1 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/1/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">12:45</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Channel+One&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">
+                  Building a YouTube Clone with CSS Grid
+                </h3>
+                <p class="channel-name">Dev Channel</p>
+                <p class="video-meta">100K views • 2 days ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 2 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/2/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">8:30</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Tech+Guru&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">Top 10 CSS Tricks You Need to Know</h3>
+                <p class="channel-name">Tech Guru</p>
+                <p class="video-meta">500K views • 1 week ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 3 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/3/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">45:20</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Music+Live&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">Relaxing Lo-Fi Beats to Code To</h3>
+                <p class="channel-name">Lofi Girl</p>
+                <p class="video-meta">2M views • Streamed 2 hours ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 4 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/4/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">10:05</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Gaming+Pro&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">
+                  Elden Ring: Full Gameplay Walkthrough
+                </h3>
+                <p class="channel-name">Gaming Pro</p>
+                <p class="video-meta">3.5M views • 3 days ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 5 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/5/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">5:12</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=News+Daily&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">Daily Tech News Update</h3>
+                <p class="channel-name">Tech News</p>
+                <p class="video-meta">200K views • 5 hours ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 6 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/6/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">15:00</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Nature+Doc&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">The Beauty of Iceland in 4K</h3>
+                <p class="channel-name">Planet Earth</p>
+                <p class="video-meta">1M views • 1 month ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 7 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/7/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">22:30</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Cooking+Master&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">How to Make the Perfect Pizza</h3>
+                <p class="channel-name">Chef Ramsay</p>
+                <p class="video-meta">5M views • 2 years ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 8 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img
+                src="https://picsum.photos/seed/8/320/180"
+                alt="Video Thumbnail"
+                class="thumbnail"
+              />
+              <span class="duration">03:45</span>
+            </a>
+            <div class="video-info">
+              <img
+                src="https://ui-avatars.com/api/?name=Funny+Clips&background=random"
+                alt="Channel Avatar"
+                class="channel-avatar"
+              />
+              <div class="video-details">
+                <h3 class="video-title">Try Not To Laugh Challenge</h3>
+                <p class="channel-name">Funny Clips</p>
+                <p class="video-meta">8M views • 4 days ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Duplicate Content for Scrolling -->
+          <!-- Video Card 9 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img src="https://picsum.photos/seed/9/320/180" alt="Video Thumbnail" class="thumbnail">
+              <span class="duration">12:00</span>
+            </a>
+            <div class="video-info">
+              <img src="https://ui-avatars.com/api/?name=Car+Review&background=random" alt="Channel Avatar" class="channel-avatar">
+              <div class="video-details">
+                <h3 class="video-title">2026 Sports Car Review</h3>
+                <p class="channel-name">Auto Weekly</p>
+                <p class="video-meta">1.2M views • 1 day ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 10 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img src="https://picsum.photos/seed/10/320/180" alt="Video Thumbnail" class="thumbnail">
+              <span class="duration">08:15</span>
+            </a>
+            <div class="video-info">
+              <img src="https://ui-avatars.com/api/?name=Space+X&background=random" alt="Channel Avatar" class="channel-avatar">
+              <div class="video-details">
+                <h3 class="video-title">Rocket Launch Highlights</h3>
+                <p class="channel-name">Space Fan</p>
+                <p class="video-meta">500K views • 2 hours ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 11 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img src="https://picsum.photos/seed/11/320/180" alt="Video Thumbnail" class="thumbnail">
+              <span class="duration">20:00</span>
+            </a>
+            <div class="video-info">
+              <img src="https://ui-avatars.com/api/?name=History+Buff&background=random" alt="Channel Avatar" class="channel-avatar">
+              <div class="video-details">
+                <h3 class="video-title">The Fall of Rome Explained</h3>
+                <p class="channel-name">History Buff</p>
+                <p class="video-meta">3M views • 1 year ago</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card 12 -->
+          <article class="video-card">
+            <a href="video.html" class="thumbnail-container">
+              <img src="https://picsum.photos/seed/12/320/180" alt="Video Thumbnail" class="thumbnail">
+              <span class="duration">05:50</span>
+            </a>
+            <div class="video-info">
+              <img src="https://ui-avatars.com/api/?name=DIY+Home&background=random" alt="Channel Avatar" class="channel-avatar">
+              <div class="video-details">
+                <h3 class="video-title">Easy extensive DIY Home Decor</h3>
+                <p class="channel-name">DIY Home</p>
+                <p class="video-meta">400K views • 3 weeks ago</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
