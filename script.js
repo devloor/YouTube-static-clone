@@ -7,15 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   overlay.className = "sidebar-overlay";
   document.body.appendChild(overlay);
 
+  const isVideoPageSidebar = sidebar && sidebar.classList.contains("video-page-sidebar");
+
   function toggleSidebar() {
     if (!sidebar) return; // Guard clause
 
-    if (window.innerWidth >= 1000) {
-      // Desktop: Toggle between full and mini sidebar
-      sidebar.classList.toggle("mini-sidebar");
-      if (mainContainer) mainContainer.classList.toggle("large-container");
-    } else {
-      // Mobile/Tablet: Toggle overlay sidebar
+    // Video page: always use overlay mode (no persistent sidebar)
+    if (isVideoPageSidebar || window.innerWidth < 1000) {
+      // Mobile/Tablet or Video Page: Toggle overlay sidebar
       sidebar.classList.toggle("mobile-open");
       overlay.classList.toggle("active");
 
@@ -24,6 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         document.body.style.overflow = "";
       }
+    } else {
+      // Desktop: Toggle between full and mini sidebar
+      sidebar.classList.toggle("mini-sidebar");
+      if (mainContainer) mainContainer.classList.toggle("large-container");
     }
   }
 
