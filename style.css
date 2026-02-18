@@ -441,7 +441,15 @@ body {
 
 .video-page-body {
   overflow-y: scroll;
-  /* background-color: #0f0f0f; Removed to allow var(--bg-color) to work */
+}
+
+/* Video page sidebar: hidden by default, slides in on menu click */
+.video-page-sidebar {
+  display: none !important;
+}
+
+.video-page-sidebar.mobile-open {
+  display: flex !important;
 }
 
 /* Layout for Video Page */
