@@ -668,6 +668,229 @@ body {
   100% { left: 100%; }
 }
 
+/* === Interactive Player States === */
+
+/* Control button reset */
+.ctrl-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Paused state – freezes ALL animations */
+.css-player.paused .player-bg-layer,
+.css-player.paused .player-progress-fill,
+.css-player.paused .player-progress-dot {
+  animation-play-state: paused !important;
+}
+
+.css-player.paused .player-play-btn {
+  opacity: 1; /* Always show center button when paused */
+}
+
+/* Volume control */
+.volume-control {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.volume-slider {
+  width: 0;
+  opacity: 0;
+  transition: width 0.2s ease, opacity 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-left: 0;
+}
+
+.volume-control:hover .volume-slider,
+.volume-slider:focus {
+  width: 60px;
+  opacity: 1;
+  margin-left: 4px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+/* Settings popup */
+.settings-popup {
+  position: absolute;
+  bottom: 56px;
+  right: 12px;
+  background: rgba(28, 28, 28, 0.96);
+  border-radius: 12px;
+  padding: 12px 0;
+  z-index: 20;
+  min-width: 220px;
+  display: none;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.settings-popup.open {
+  display: block;
+}
+
+.settings-section {
+  padding: 4px 0;
+}
+
+.settings-section + .settings-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.settings-heading {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 16px 8px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.settings-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-option {
+  background: none;
+  border: none;
+  color: #eee;
+  font-size: 14px;
+  padding: 8px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.settings-option.active {
+  color: #3ea6ff;
+  font-weight: 500;
+}
+
+.settings-option.active::before {
+  content: "✓";
+  font-size: 13px;
+}
+
+/* Subtitles overlay */
+.subtitles-overlay {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.subtitles-overlay.visible {
+  opacity: 1;
+}
+
+/* Subtitles active indicator on button */
+.ctrl-btn.subtitles-active .ctrl-icon {
+  color: #3ea6ff;
+}
+
+/* Settings active spin */
+.ctrl-btn.settings-open .ctrl-icon {
+  transform: rotate(30deg);
+  transition: transform 0.3s;
+}
+
+/* Theater mode */
+.video-container-layout.theater-mode {
+  max-width: 100%;
+  padding: 0;
+  flex-direction: column;
+}
+
+.video-container-layout.theater-mode .primary-column {
+  max-width: 100%;
+}
+
+.video-container-layout.theater-mode .player-wrapper {
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.video-container-layout.theater-mode .css-player {
+  border-radius: 0;
+}
+
+.video-container-layout.theater-mode .secondary-column {
+  display: none;
+}
+
+.video-container-layout.theater-mode .video-primary-info,
+.video-container-layout.theater-mode .description-box,
+.video-container-layout.theater-mode .comments-section {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Fullscreen player */
+.player-wrapper:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+}
+
+.player-wrapper:fullscreen .css-player {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
 .video-title-large {
   font-size: 20px;
   font-weight: 700;
