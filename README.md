@@ -2,9 +2,11 @@
 
 A pixel-perfect static frontend clone of YouTube, built with pure HTML, CSS, and JavaScript. Features a responsive layout with dark/light theme support.
 
+**Live demo:** https://devloor.github.io/YouTube-static-clone/
+
 ## 🖼️ Preview
 
-> _Open `index.html` in a browser to see the app in action._
+![YouTube Static Clone homepage](assets/youtube-clone-home.png)
 
 ## ✨ Features
 
