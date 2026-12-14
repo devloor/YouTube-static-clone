@@ -29,12 +29,9 @@ body.light-mode {
 }
 
 :root {
-  /* ... previous root vars ... */
   --pill-bg: #272727;
   --pill-hover-bg: #3f3f3f;
 }
-
-/* ... existing styles ... */
 
 .logo img {
   /* Invert colors (Black->White, Red->Cyan) then rotate hue (Cyan->Red) */
@@ -44,8 +41,6 @@ body.light-mode {
 body.light-mode .logo img {
   filter: none; /* YouTube logo is naturally black text + red icon */
 }
-
-/* ... */
 
 * {
   box-sizing: border-box;
@@ -157,7 +152,6 @@ body {
 }
 
 .tooltip {
-  /* Optional tooltip implementation usually requires more complex CSS/JS */
   display: none;
 }
 
@@ -189,9 +183,8 @@ body {
   cursor: pointer;
 }
 
-/* Main Layout Helper */
 .main-container {
-  display: block; /* Removed grid to handle manual sidebar margin */
+  display: block; /* The fixed sidebar's width is reserved here. */
   margin-top: 56px;
   margin-left: 240px; /* Default sidebar width */
   min-height: calc(100vh - 56px);
@@ -272,7 +265,7 @@ body {
   z-index: 200;
   width: 240px;
   transform: translateX(0);
-  padding-top: 60px; /* Space for new header inside sidebar if needed, or just top spacing */
+  padding-top: 60px;
   background-color: var(--sidebar-bg);
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
 }
@@ -1230,7 +1223,6 @@ body {
     display: block; /* Keep search (needs logic) & avatar */
   }
 
-  /* Reveal mobile search icon if needed, or keeping it simple per plan */
   .header-center {
     justify-content: flex-end; /* Push remaining items */
   }
@@ -1307,14 +1299,12 @@ body {
   }
 
   .suggestion-card {
-    /* Keep list layout or switch to grid if wanted, preserving list for now */
     display: flex;
   }
 }
 
-/* --- Mobile & Overlay Fixes (Appended for Cascade) --- */
+/* Mobile sidebar */
 
-/* Enhanced Overlay */
 .sidebar-overlay {
   position: fixed;
   top: 0;
@@ -1326,7 +1316,7 @@ body {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s;
-  display: block; /* Always block for layout, visibility handles showing */
+  display: block; /* Opacity and visibility control whether it is shown. */
   pointer-events: none;
 }
 
@@ -1339,7 +1329,7 @@ body {
 /* Responsive Overrides */
 @media (max-width: 1000px) {
   .main-container {
-    margin-left: 0; /* Center content when menu hidden */
+    margin-left: 0;
     width: 100%;
   }
 
@@ -1360,11 +1350,9 @@ body {
   }
 
   .sidebar.mini-sidebar {
-    width: 240px; /* Disable mini sidebar width on mobile */
-    /* Restore flex direction for nav items if mini-sidebar was active */
+    width: 240px; /* Keep the full sidebar width on small screens. */
   }
 
-  /* Shorts specific mobile interaction if needed */
   .shorts-container {
     width: 100%;
   }

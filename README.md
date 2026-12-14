@@ -1,65 +1,40 @@
-# 🎬 YouTube Static Clone
+# YouTube Static Clone
 
-A pixel-perfect static frontend clone of YouTube, built with pure HTML, CSS, and JavaScript. Features a responsive layout with dark/light theme support.
+A static recreation of YouTube's interface, built with HTML, CSS, and vanilla JavaScript. It includes a home feed, a video page, Shorts, subscriptions, and a library.
 
 **Live demo:** https://devloor.github.io/YouTube-static-clone/
 
-## 🖼️ Preview
+## Preview
 
 ![YouTube Static Clone homepage](assets/youtube-clone-home.png)
 
-## ✨ Features
+## Pages and features
 
-- **Home Feed** — Video grid with thumbnails, channel avatars, and metadata
-- **Video Player Page** — Full video layout with actions, description, comments, and suggestions sidebar
-- **Shorts Page** — Vertical short-form video cards
-- **Subscriptions Page** — Subscription feed layout
-- **Library Page** — Personal library with playlists and history
-- **Dark / Light Mode** — Theme toggle with persistence via `localStorage`
-- **Responsive Design** — Adapts to desktop, tablet, and mobile screens
-- **Collapsible Sidebar** — Full and mini sidebar with mobile overlay
+- Home feed with category filters and video cards
+- Video page with simulated player controls and recommended videos
+- Shorts feed with scroll-snap navigation
+- Subscriptions and library pages
+- Light and dark themes saved in `localStorage`
+- Responsive sidebar that switches to an overlay on smaller screens
 
-## 🛠️ Tech Stack
+## Built with
 
-| Technology     | Purpose                                 |
-| -------------- | --------------------------------------- |
-| HTML5          | Page structure & semantic markup        |
-| CSS3           | Styling, layout (Flexbox/Grid), theming |
-| JavaScript     | Theme toggle, sidebar interactions      |
-| Google Fonts   | Roboto font family                      |
-| Material Icons | UI iconography                          |
+- HTML, CSS, and vanilla JavaScript
+- Roboto from Google Fonts
+- Material Icons
 
-## 📁 Project Structure
+## Run locally
 
-```
-youtube-clone/
-├── index.html          # Home page
-├── video.html          # Video player page
-├── shorts.html         # Shorts page
-├── subscriptions.html  # Subscriptions page
-├── library.html        # Library page
-├── style.css           # All styles
-├── script.js           # Interactivity (theme, sidebar)
-└── README.md
+Open `index.html` in a browser, or serve the project folder:
+
+```bash
+git clone https://github.com/devloor/YouTube-static-clone.git
+cd YouTube-static-clone
+npx serve .
 ```
 
-## 🚀 Getting Started
+There is no build step or package setup.
 
-1. **Clone the repository**
+## License
 
-   ```bash
-   git clone git@github.com:devloor/YouTube-static-clone.git
-   cd YouTube-static-clone
-   ```
-
-2. **Open in browser**
-   ```bash
-   # Simply open index.html in your browser, or use a live server:
-   npx serve .
-   ```
-
-No build tools or dependencies required — it's pure HTML/CSS/JS!
-
-## 📄 License
-
-This project is for educational purposes only. YouTube is a trademark of Google LLC.
+For educational use. YouTube is a trademark of Google LLC.
